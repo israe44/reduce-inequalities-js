@@ -35,9 +35,9 @@ npm run preview
 ## Project Structure
 
 - `public/data/initial-data.json`: Initial dataset loaded via `fetch()`
-- `src/js/entities/`: ES6 entity classes (`Initiative`, `Opportunity`, `Application`, `Volunteer`, `Category`)
-- `src/js/services/`: `storage.js`, `dataService.js`, `authService.js`
-- `src/js/components/`: Reusable UI components (`sidebar`, `navbar`, `modal`, `notification`, `table`, `pagination`, `crudLayout`, `badges`, `icons`)
-- `src/js/pages/`: Application views (Login, Dashboard, Home, Explore, Nearby, Initiative Details, My Applications, Volunteers, Opportunities, Applications, Categories, Community, Profile, Settings)
-- `src/js/i18n/`: French (default), English, and Arabic (RTL) translations
+- `src/js/entities/`: ES6 entity classes
+- `src/js/services/`: Storage, data, and authentication services
+- `src/js/components/`: Reusable UI components
+- `src/js/pages/`: Application views
+- `src/js/i18n/`: French, English, and Arabic translations
 - `src/js/utils/`: Validation, CSV export, and helper functions
