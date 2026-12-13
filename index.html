@@ -1,19 +1,245 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finderr</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/css/input.css" />
-  <link rel="stylesheet" href="/src/css/custom.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moubadara — Plateforme d'Initiatives Citoyennes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stonebg: '#F7F5F0',
+            surface: '#FFFFFF',
+            borderwarm: '#E5E1D8',
+            forest: {
+              DEFAULT: '#1B4332',
+              light: '#2D6A4F',
+              tint: '#E8F1EC'
+            },
+            terracotta: {
+              DEFAULT: '#C25E3E',
+              dark: '#A44A2E',
+              tint: '#FBECE7'
+            },
+            ink: {
+              DEFAULT: '#1F2421',
+              muted: '#5C645E'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Cairo"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-100 selection:text-emerald-900 dark:selection:bg-emerald-900 dark:selection:text-emerald-100">
-  <div id="app"></div>
-  <div id="modal-root"></div>
-  <div id="notification-root" class="fixed bottom-4 end-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-  <script type="module" src="/src/js/main.js"></script>
+<body class="bg-stonebg text-ink antialiased min-h-screen">
+  <div id="toast-container" class="fixed bottom-4 end-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <section id="login-view" class="hidden min-h-screen grid lg:grid-cols-12">
+    <div class="lg:col-span-5 bg-forest text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+      <div class="moroccan-pattern absolute inset-0 opacity-10 pointer-events-none"></div>
+      <div class="relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xl font-bold tracking-tight">Moubadara</span>
+            <p class="text-xs text-white/75" data-i18n="appTagline">Initiatives Citoyennes au Maroc</p>
+          </div>
+        </div>
+        <div class="mt-14 max-w-md">
+          <h1 class="text-3xl sm:text-4xl font-bold leading-tight tracking-tight" data-i18n="loginHeroTitle">
+            Construisons ensemble des quartiers plus solidaires.
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-white/80 leading-relaxed" data-i18n="loginHeroSubtitle">
+            Découvrez, organisez et suivez les actions locales partout au Maroc : environnement, éducation, solidarité et vie culturelle.
+          </p>
+        </div>
+      </div>
+      <div class="relative z-10 mt-12 pt-8 border-t border-white/15 grid grid-cols-3 gap-4 text-start">
+        <div>
+          <p class="text-xl font-bold tabular-nums">6+</p>
+          <p class="text-xs text-white/75 mt-0.5" data-i18n="loginStatCities">Villes actives</p>
+        </div>
+        <div>
+          <p class="text-xl font-bold tabular-nums">100%</p>
+          <p class="text-xs text-white/75 mt-0.5" data-i18n="loginStatLocal">Impact local</p>
+        </div>
+        <div>
+          <p class="text-xl font-bold tabular-nums">MAD</p>
+          <p class="text-xs text-white/75 mt-0.5" data-i18n="loginStatTransparent">Suivi transparent</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-12">
+      <div class="flex justify-end">
+        <div class="inline-flex items-center gap-1 bg-white border border-borderwarm rounded-md p-1">
+          <button type="button" data-lang-btn="fr" class="lang-switch-btn px-2.5 py-1 text-xs font-semibold rounded transition-colors">FR</button>
+          <button type="button" data-lang-btn="ar" class="lang-switch-btn px-2.5 py-1 text-xs font-semibold rounded transition-colors">AR</button>
+          <button type="button" data-lang-btn="en" class="lang-switch-btn px-2.5 py-1 text-xs font-semibold rounded transition-colors">EN</button>
+        </div>
+      </div>
+
+      <div class="w-full max-w-md mx-auto my-8">
+        <div class="bg-white border border-borderwarm rounded-lg p-7 sm:p-8 shadow-sm">
+          <h2 class="text-2xl font-bold text-ink tracking-tight" data-i18n="loginTitle">Connexion</h2>
+          <p class="text-sm text-ink-muted mt-1" data-i18n="loginSubtitle">Accédez à votre espace de gestion communautaire.</p>
+
+          <form id="login-form" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label for="login-email" class="block text-sm font-medium text-ink mb-1.5" data-i18n="emailLabel">Adresse e-mail</label>
+              <input id="login-email" type="email" autocomplete="email" required class="w-full px-3.5 py-2.5 text-sm bg-white border border-borderwarm rounded-md focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest" placeholder="admin@app.com">
+            </div>
+            <div>
+              <label for="login-password" class="block text-sm font-medium text-ink mb-1.5" data-i18n="passwordLabel">Mot de passe</label>
+              <div class="relative">
+                <input id="login-password" type="password" autocomplete="current-password" required class="w-full px-3.5 py-2.5 pe-11 text-sm bg-white border border-borderwarm rounded-md focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest" placeholder="••••••••">
+                <button type="button" id="toggle-password-btn" class="absolute inset-y-0 end-0 px-3 flex items-center text-ink-muted hover:text-ink" aria-label="Toggle password">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p id="login-error" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-md px-3 py-2"></p>
+            <button type="submit" class="w-full py-2.5 px-4 bg-forest hover:bg-forest-light text-white text-sm font-semibold rounded-md transition-colors" data-i18n="loginButton">
+              Se connecter
+            </button>
+          </form>
+
+          <div class="mt-6 pt-5 border-t border-borderwarm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2.5" data-i18n="demoAccountsTitle">Comptes de démonstration</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-demo-email="admin@app.com" data-demo-pass="admin123" class="demo-fill-btn text-start p-2.5 rounded-md border border-borderwarm hover:border-forest hover:bg-forest-tint/40 transition-colors">
+                <span class="block text-xs font-semibold text-forest">Admin</span>
+                <span class="block text-xs text-ink-muted truncate">admin@app.com</span>
+              </button>
+              <button type="button" data-demo-email="user@app.com" data-demo-pass="user123" class="demo-fill-btn text-start p-2.5 rounded-md border border-borderwarm hover:border-forest hover:bg-forest-tint/40 transition-colors">
+                <span class="block text-xs font-semibold text-terracotta">User</span>
+                <span class="block text-xs text-ink-muted truncate">user@app.com</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-ink-muted">Moubadara Morocco &copy; 2026</p>
+    </div>
+  </section>
+
+  <div id="app-shell" class="hidden min-h-screen flex">
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-ink/40 z-30 lg:hidden"></div>
+
+    <aside id="sidebar" class="fixed lg:sticky top-0 start-0 z-40 h-screen w-64 bg-white border-e border-borderwarm flex flex-col justify-between transition-transform duration-200 max-lg:-translate-x-full max-lg:rtl:translate-x-full">
+      <div>
+        <div class="h-16 px-5 border-b border-borderwarm flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-md bg-forest flex items-center justify-center text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-base font-bold tracking-tight text-ink">Moubadara</span>
+              <span class="block text-[11px] text-ink-muted leading-none" data-i18n="civicPlatform">Maroc Citoyen</span>
+            </div>
+          </div>
+          <button type="button" id="close-sidebar-btn" class="lg:hidden p-1.5 text-ink-muted hover:text-ink rounded-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" class="p-3 space-y-1"></nav>
+      </div>
+
+      <div class="p-4 border-t border-borderwarm space-y-3">
+        <div id="weather-context-card" class="hidden px-3 py-2 rounded-md bg-stonebg border border-borderwarm text-xs text-ink-muted"></div>
+        <button type="button" id="reset-data-btn" class="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-terracotta border border-terracotta/30 rounded-md hover:bg-terracotta-tint transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span data-i18n="resetData">Réinitialiser les données</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur border-b border-borderwarm px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="open-sidebar-btn" class="lg:hidden p-2 -ms-2 text-ink-muted hover:text-ink rounded-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <h1 id="topbar-title" class="text-lg font-bold text-ink truncate">Tableau de bord</h1>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <div class="inline-flex items-center bg-stonebg border border-borderwarm rounded-md p-0.5">
+            <button type="button" data-lang-btn="fr" class="lang-switch-btn px-2 py-1 text-xs font-semibold rounded transition-colors">FR</button>
+            <button type="button" data-lang-btn="ar" class="lang-switch-btn px-2 py-1 text-xs font-semibold rounded transition-colors">AR</button>
+            <button type="button" data-lang-btn="en" class="lang-switch-btn px-2 py-1 text-xs font-semibold rounded transition-colors">EN</button>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2.5 ps-2 border-s border-borderwarm">
+            <div id="user-avatar" class="w-8 h-8 rounded-full bg-forest-tint text-forest text-xs font-bold flex items-center justify-center">AD</div>
+            <div class="leading-tight">
+              <p id="user-display-name" class="text-xs font-semibold text-ink">Administrateur</p>
+              <p id="user-display-role" class="text-[11px] text-ink-muted">Admin</p>
+            </div>
+          </div>
+
+          <button type="button" id="logout-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-ink-muted hover:text-terracotta border border-borderwarm rounded-md hover:border-terracotta/40 transition-colors">
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            <span class="hidden sm:inline" data-i18n="logout">Déconnexion</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-ink/50 flex items-center justify-center p-4">
+    <div id="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="bg-white border border-borderwarm rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-borderwarm flex items-center justify-between">
+        <h3 id="modal-title" class="text-base font-bold text-ink"></h3>
+        <button type="button" id="modal-close-btn" class="p-1 text-ink-muted hover:text-ink rounded-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/crud.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>

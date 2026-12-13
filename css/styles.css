@@ -1,0 +1,29 @@
+[dir="rtl"] body {
+  font-family: "Cairo", system-ui, sans-serif;
+}
+
+[dir="ltr"] body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.moroccan-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.35) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: #f7f5f0;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #d5cfc2;
+  border-radius: 3px;
+}
