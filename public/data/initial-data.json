@@ -1,0 +1,611 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Environnement",
+      "description": "Nettoyage urbain, jardins partagés, reboisement et sensibilisation écologique.",
+      "color": "#16A34A"
+    },
+    {
+      "id": "cat-2",
+      "name": "Éducation",
+      "description": "Soutien scolaire, ateliers numériques, mentorat et alphabétisation.",
+      "color": "#7C3AED"
+    },
+    {
+      "id": "cat-3",
+      "name": "Solidarité",
+      "description": "Distribution alimentaire, maraudes, aide aux personnes âgées et isolées.",
+      "color": "#EA580C"
+    },
+    {
+      "id": "cat-4",
+      "name": "Santé & Bien-être",
+      "description": "Premiers secours, campagnes de prévention et accompagnement hospitalier.",
+      "color": "#0EA5E9"
+    },
+    {
+      "id": "cat-5",
+      "name": "Culture & Art",
+      "description": "Ateliers créatifs, médiation culturelle et événements de quartier.",
+      "color": "#DB2777"
+    },
+    {
+      "id": "cat-6",
+      "name": "Sport Inclusif",
+      "description": "Activités sportives accessibles, tournois solidaires et handisport.",
+      "color": "#0D9488"
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "ini-1",
+      "title": "Jardin Partagé des Lilas",
+      "description": "Création et entretien d'un potager urbain collaboratif ouvert aux habitants du quartier pour favoriser la biodiversité et le lien social.",
+      "categoryId": "cat-1",
+      "location": "14 Rue des Lilas, Paris 20e",
+      "city": "Paris",
+      "startDate": "2026-12-15",
+      "endDate": "2026-12-22",
+      "organizer": "Association Terre Urbaine",
+      "volunteersNeeded": 20,
+      "currentVolunteers": 14,
+      "status": "active",
+      "image": "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-12-10"
+    },
+    {
+      "id": "ini-2",
+      "title": "Mentorat Numérique Jeunesse",
+      "description": "Accompagnement hebdomadaire des collégiens et lycéens dans la prise en main des outils numériques et la programmation créative.",
+      "categoryId": "cat-2",
+      "location": "Médiathèque Jean Moulin, Lyon",
+      "city": "Lyon",
+      "startDate": "2026-12-14",
+      "endDate": "2027-02-28",
+      "organizer": "Code Pour Tous",
+      "volunteersNeeded": 15,
+      "currentVolunteers": 11,
+      "status": "active",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-12-08"
+    },
+    {
+      "id": "ini-3",
+      "title": "Grande Collecte Hivernale",
+      "description": "Organisation de points de collecte de denrées alimentaires et vêtements chauds au profit des familles en situation de précarité.",
+      "categoryId": "cat-3",
+      "location": "Place Bellecour, Lyon",
+      "city": "Lyon",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-24",
+      "organizer": "Entraide Solidaire",
+      "volunteersNeeded": 35,
+      "currentVolunteers": 28,
+      "status": "active",
+      "image": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-12-01"
+    },
+    {
+      "id": "ini-4",
+      "title": "Nettoyage des Berges du Rhône",
+      "description": "Opération citoyenne de ramassage et tri sélectif le long des quais avec sensibilisation à la pollution plastique.",
+      "categoryId": "cat-1",
+      "location": "Quai Augagneur, Lyon",
+      "city": "Lyon",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "organizer": "Rivières Propres",
+      "volunteersNeeded": 40,
+      "currentVolunteers": 22,
+      "status": "upcoming",
+      "image": "https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-11-24"
+    },
+    {
+      "id": "ini-5",
+      "title": "Atelier Premiers Secours Citoyens",
+      "description": "Formation gratuite aux gestes qui sauvent animée par des secouristes bénévoles pour les habitants et associations locales.",
+      "categoryId": "cat-4",
+      "location": "Centre Social Saint-Maur, Paris",
+      "city": "Paris",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-19",
+      "organizer": "Croix Blanche Locale",
+      "volunteersNeeded": 12,
+      "currentVolunteers": 10,
+      "status": "active",
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-11-18"
+    },
+    {
+      "id": "ini-6",
+      "title": "Fresque Murale Participative",
+      "description": "Réalisation d'une fresque collective avec des artistes locaux et les enfants du quartier pour embellir l'école primaire.",
+      "categoryId": "cat-5",
+      "location": "Rue Sainte-Catherine, Bordeaux",
+      "city": "Bordeaux",
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-29",
+      "organizer": "Atelier Couleurs",
+      "volunteersNeeded": 18,
+      "currentVolunteers": 9,
+      "status": "upcoming",
+      "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-11-05"
+    },
+    {
+      "id": "ini-7",
+      "title": "Tournoi de Basket Inclusif",
+      "description": "Journée sportive mêlant équipes valides et handisport dans une ambiance conviviale et festive ouverte à tous.",
+      "categoryId": "cat-6",
+      "location": "Gymnase Coubertin, Marseille",
+      "city": "Marseille",
+      "startDate": "2026-10-18",
+      "endDate": "2026-10-18",
+      "organizer": "Sport Pour Tous 13",
+      "volunteersNeeded": 25,
+      "currentVolunteers": 25,
+      "status": "completed",
+      "image": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-10-02"
+    },
+    {
+      "id": "ini-8",
+      "title": "Visites Solidaires aux Aînés",
+      "description": "Rencontres hebdomadaires en résidence autonomie pour partager des lectures, jeux de société et moments d'écoute.",
+      "categoryId": "cat-3",
+      "location": "Résidence Les Tilleuls, Toulouse",
+      "city": "Toulouse",
+      "startDate": "2026-11-10",
+      "endDate": "2027-01-30",
+      "organizer": "Liens d'Or",
+      "volunteersNeeded": 16,
+      "currentVolunteers": 13,
+      "status": "active",
+      "image": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-10-22"
+    },
+    {
+      "id": "ini-9",
+      "title": "Aide aux Devoirs Quartier Nord",
+      "description": "Séances de soutien scolaire en mathématiques et français pour les élèves du primaire deux soirs par semaine.",
+      "categoryId": "cat-2",
+      "location": "Maison de Quartier Nord, Lille",
+      "city": "Lille",
+      "startDate": "2026-09-15",
+      "endDate": "2026-12-19",
+      "organizer": "Réussir Ensemble",
+      "volunteersNeeded": 22,
+      "currentVolunteers": 19,
+      "status": "active",
+      "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-09-05"
+    },
+    {
+      "id": "ini-10",
+      "title": "Reboisement Forêt de Soignes",
+      "description": "Plantation de 500 jeunes arbres feuillus encadrée par des gardes forestiers pour restaurer une parcelle touchée par la sécheresse.",
+      "categoryId": "cat-1",
+      "location": "Parc Naturel Est, Nantes",
+      "city": "Nantes",
+      "startDate": "2026-09-25",
+      "endDate": "2026-09-26",
+      "organizer": "Canopée Vivante",
+      "volunteersNeeded": 50,
+      "currentVolunteers": 50,
+      "status": "completed",
+      "image": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-08-29"
+    },
+    {
+      "id": "ini-11",
+      "title": "Ciné-Débat Citoyen",
+      "description": "Projection d'un documentaire sur la transition écologique suivie d'un échange avec des acteurs locaux.",
+      "categoryId": "cat-5",
+      "location": "Cinéma Le Rex, Strasbourg",
+      "city": "Strasbourg",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-21",
+      "organizer": "Écran Solidaire",
+      "volunteersNeeded": 8,
+      "currentVolunteers": 6,
+      "status": "upcoming",
+      "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "ini-12",
+      "title": "Course Solidaire du Canal",
+      "description": "Course et marche caritative de 5 km dont les inscriptions financent des équipements sportifs pour les jeunes.",
+      "categoryId": "cat-6",
+      "location": "Bassin de la Villette, Paris",
+      "city": "Paris",
+      "startDate": "2026-08-14",
+      "endDate": "2026-08-14",
+      "organizer": "Run For Hope",
+      "volunteersNeeded": 30,
+      "currentVolunteers": 30,
+      "status": "completed",
+      "image": "https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=900&q=80",
+      "createdAt": "2026-07-20"
+    }
+  ],
+  "volunteers": [
+    {
+      "id": "vol-1",
+      "fullName": "Camille Laurent",
+      "email": "user@app.com",
+      "phone": "+33 6 12 34 56 78",
+      "city": "Paris",
+      "skills": ["Logistique", "Jardinage", "Animation"],
+      "availability": "weekends",
+      "status": "active",
+      "joinedAt": "2026-07-15"
+    },
+    {
+      "id": "vol-2",
+      "fullName": "Youssef El Amrani",
+      "email": "youssef.amrani@example.com",
+      "phone": "+33 6 23 45 67 89",
+      "city": "Lyon",
+      "skills": ["Informatique", "Mentorat", "Pédagogie"],
+      "availability": "evenings",
+      "status": "active",
+      "joinedAt": "2026-08-04"
+    },
+    {
+      "id": "vol-3",
+      "fullName": "Claire Moreau",
+      "email": "claire.moreau@example.com",
+      "phone": "+33 6 34 56 78 90",
+      "city": "Bordeaux",
+      "skills": ["Communication", "Arts plastiques", "Coordination"],
+      "availability": "flexible",
+      "status": "active",
+      "joinedAt": "2026-08-19"
+    },
+    {
+      "id": "vol-4",
+      "fullName": "Lucas Bernard",
+      "email": "lucas.bernard@example.com",
+      "phone": "+33 6 45 67 89 01",
+      "city": "Marseille",
+      "skills": ["Sport", "Premiers secours", "Arbitrage"],
+      "availability": "weekends",
+      "status": "active",
+      "joinedAt": "2026-09-11"
+    },
+    {
+      "id": "vol-5",
+      "fullName": "Nadia Benali",
+      "email": "nadia.benali@example.com",
+      "phone": "+33 6 56 78 90 12",
+      "city": "Toulouse",
+      "skills": ["Écoute", "Cuisine", "Accompagnement"],
+      "availability": "weekdays",
+      "status": "active",
+      "joinedAt": "2026-09-28"
+    },
+    {
+      "id": "vol-6",
+      "fullName": "Thomas Petit",
+      "email": "thomas.petit@example.com",
+      "phone": "+33 6 67 89 01 23",
+      "city": "Lille",
+      "skills": ["Mathématiques", "Soutien scolaire"],
+      "availability": "evenings",
+      "status": "pending",
+      "joinedAt": "2026-10-14"
+    },
+    {
+      "id": "vol-7",
+      "fullName": "Sofia Haddad",
+      "email": "sofia.haddad@example.com",
+      "phone": "+33 6 78 90 12 34",
+      "city": "Paris",
+      "skills": ["Écologie", "Photographie", "Réseaux sociaux"],
+      "availability": "weekends",
+      "status": "active",
+      "joinedAt": "2026-10-29"
+    },
+    {
+      "id": "vol-8",
+      "fullName": "Antoine Girard",
+      "email": "antoine.girard@example.com",
+      "phone": "+33 6 89 01 23 45",
+      "city": "Nantes",
+      "skills": ["Bricolage", "Logistique", "Conduite"],
+      "availability": "flexible",
+      "status": "active",
+      "joinedAt": "2026-11-08"
+    },
+    {
+      "id": "vol-9",
+      "fullName": "Inès Chevalier",
+      "email": "ines.chevalier@example.com",
+      "phone": "+33 6 90 12 34 56",
+      "city": "Strasbourg",
+      "skills": ["Organisation", "Traduction", "Accueil"],
+      "availability": "weekends",
+      "status": "inactive",
+      "joinedAt": "2026-11-21"
+    },
+    {
+      "id": "vol-10",
+      "fullName": "Mehdi Mansouri",
+      "email": "mehdi.mansouri@example.com",
+      "phone": "+33 6 11 22 33 44",
+      "city": "Lyon",
+      "skills": ["Secourisme", "Coordination", "Logistique"],
+      "availability": "flexible",
+      "status": "active",
+      "joinedAt": "2026-12-03"
+    },
+    {
+      "id": "vol-11",
+      "fullName": "Emma Lefèvre",
+      "email": "emma.lefevre@example.com",
+      "phone": "+33 6 22 33 44 55",
+      "city": "Paris",
+      "skills": ["Communication", "Design", "Animation"],
+      "availability": "evenings",
+      "status": "pending",
+      "joinedAt": "2026-12-11"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "opp-1",
+      "title": "Coordinateur Logistique Maraude",
+      "organization": "Entraide Solidaire",
+      "description": "Planifier les itinéraires hebdomadaires et coordonner la préparation des kits chauds avec les équipes bénévoles.",
+      "categoryId": "cat-3",
+      "location": "Lyon",
+      "deadline": "2026-12-30",
+      "status": "urgent",
+      "requiredSkills": ["Logistique", "Coordination", "Permis B"],
+      "tags": ["Terrain", "Hiver", "Leadership"]
+    },
+    {
+      "id": "opp-2",
+      "title": "Animateur Atelier Code Junior",
+      "organization": "Code Pour Tous",
+      "description": "Encadrer des groupes de 8 jeunes pour découvrir Scratch et JavaScript lors d'ateliers ludiques le mercredi.",
+      "categoryId": "cat-2",
+      "location": "Lyon",
+      "deadline": "2027-01-15",
+      "status": "open",
+      "requiredSkills": ["JavaScript", "Pédagogie"],
+      "tags": ["Jeunesse", "Numérique", "Mercredi"]
+    },
+    {
+      "id": "opp-3",
+      "title": "Responsable Compost & Permaculture",
+      "organization": "Association Terre Urbaine",
+      "description": "Former les nouveaux adhérents aux bonnes pratiques de compostage et gérer le calendrier des semis.",
+      "categoryId": "cat-1",
+      "location": "Paris",
+      "deadline": "2027-01-10",
+      "status": "open",
+      "requiredSkills": ["Jardinage", "Écologie"],
+      "tags": ["Nature", "Local", "Week-end"]
+    },
+    {
+      "id": "opp-4",
+      "title": "Formateur Gestes de Premiers Secours",
+      "organization": "Croix Blanche Locale",
+      "description": "Animer des sessions de sensibilisation de 2 heures auprès des associations de quartier.",
+      "categoryId": "cat-4",
+      "location": "Paris",
+      "deadline": "2026-12-28",
+      "status": "urgent",
+      "requiredSkills": ["PSC1", "Pédagogie"],
+      "tags": ["Santé", "Formation", "Impact"]
+    },
+    {
+      "id": "opp-5",
+      "title": "Médiateur Culturel Expositions",
+      "organization": "Atelier Couleurs",
+      "description": "Accueillir les visiteurs lors des expositions participatives et animer des visites guidées tout public.",
+      "categoryId": "cat-5",
+      "location": "Bordeaux",
+      "deadline": "2027-02-01",
+      "status": "open",
+      "requiredSkills": ["Communication", "Histoire de l'art"],
+      "tags": ["Culture", "Accueil"]
+    },
+    {
+      "id": "opp-6",
+      "title": "Coach Sportif Inclusif",
+      "organization": "Sport Pour Tous 13",
+      "description": "Accompagner les séances hebdomadaires de sport adapté pour jeunes et adultes en situation de handicap.",
+      "categoryId": "cat-6",
+      "location": "Marseille",
+      "deadline": "2027-01-20",
+      "status": "open",
+      "requiredSkills": ["Sport", "Bienveillance"],
+      "tags": ["Inclusion", "Collectif"]
+    },
+    {
+      "id": "opp-7",
+      "title": "Chargé de Communication Associative",
+      "organization": "Canopée Vivante",
+      "description": "Créer les visuels et rédiger les bilans mensuels pour valoriser les actions de reboisement.",
+      "categoryId": "cat-1",
+      "location": "Nantes",
+      "deadline": "2026-11-30",
+      "status": "closed",
+      "requiredSkills": ["Design", "Rédaction"],
+      "tags": ["Télétravail", "Écologie"]
+    },
+    {
+      "id": "opp-8",
+      "title": "Tuteur Soutien Scolaire Sciences",
+      "organization": "Réussir Ensemble",
+      "description": "Aider les collégiens en physique et mathématiques deux heures par semaine.",
+      "categoryId": "cat-2",
+      "location": "Lille",
+      "deadline": "2027-01-25",
+      "status": "open",
+      "requiredSkills": ["Mathématiques", "Patience"],
+      "tags": ["Éducation", "Soirée"]
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-1",
+      "userId": "user@app.com",
+      "volunteerId": "vol-1",
+      "initiativeId": "ini-1",
+      "applicationDate": "2026-12-10",
+      "status": "accepted",
+      "motivation": "Je pratique le jardinage urbain depuis deux ans et souhaite m'impliquer dans mon quartier."
+    },
+    {
+      "id": "app-2",
+      "userId": "user@app.com",
+      "volunteerId": "vol-1",
+      "initiativeId": "ini-5",
+      "applicationDate": "2026-12-11",
+      "status": "pending",
+      "motivation": "J'aimerais me former aux gestes de premiers secours et aider à l'organisation logistique."
+    },
+    {
+      "id": "app-3",
+      "userId": "user@app.com",
+      "volunteerId": "vol-1",
+      "initiativeId": "ini-12",
+      "applicationDate": "2026-08-05",
+      "status": "accepted",
+      "motivation": "Disponible toute la journée pour tenir le point de ravitaillement."
+    },
+    {
+      "id": "app-4",
+      "userId": "youssef.amrani@example.com",
+      "volunteerId": "vol-2",
+      "initiativeId": "ini-2",
+      "applicationDate": "2026-12-09",
+      "status": "accepted",
+      "motivation": "Développeur web passionné par la transmission aux plus jeunes."
+    },
+    {
+      "id": "app-5",
+      "userId": "youssef.amrani@example.com",
+      "volunteerId": "vol-2",
+      "initiativeId": "ini-3",
+      "applicationDate": "2026-12-04",
+      "status": "accepted",
+      "motivation": "Disponible les samedis pour aider au tri et à la distribution."
+    },
+    {
+      "id": "app-6",
+      "userId": "claire.moreau@example.com",
+      "volunteerId": "vol-3",
+      "initiativeId": "ini-6",
+      "applicationDate": "2026-11-28",
+      "status": "accepted",
+      "motivation": "Illustratrice bénévole, ravie de participer à la fresque collective."
+    },
+    {
+      "id": "app-7",
+      "userId": "lucas.bernard@example.com",
+      "volunteerId": "vol-4",
+      "initiativeId": "ini-7",
+      "applicationDate": "2026-10-08",
+      "status": "accepted",
+      "motivation": "Arbitre fédéral souhaitant soutenir le sport inclusif."
+    },
+    {
+      "id": "app-8",
+      "userId": "nadia.benali@example.com",
+      "volunteerId": "vol-5",
+      "initiativeId": "ini-8",
+      "applicationDate": "2026-11-05",
+      "status": "accepted",
+      "motivation": "Beaucoup d'expérience auprès des seniors et disponible en semaine."
+    },
+    {
+      "id": "app-9",
+      "userId": "thomas.petit@example.com",
+      "volunteerId": "vol-6",
+      "initiativeId": "ini-9",
+      "applicationDate": "2026-12-12",
+      "status": "pending",
+      "motivation": "Étudiant en master scientifique, motivé pour aider les collégiens."
+    },
+    {
+      "id": "app-10",
+      "userId": "sofia.haddad@example.com",
+      "volunteerId": "vol-7",
+      "initiativeId": "ini-1",
+      "applicationDate": "2026-12-11",
+      "status": "pending",
+      "motivation": "Photographe bénévole souhaitant documenter le projet et jardiner."
+    },
+    {
+      "id": "app-11",
+      "userId": "ines.chevalier@example.com",
+      "volunteerId": "vol-9",
+      "initiativeId": "ini-11",
+      "applicationDate": "2026-12-12",
+      "status": "rejected",
+      "motivation": "Souhaite participer à l'accueil du public."
+    },
+    {
+      "id": "app-12",
+      "userId": "mehdi.mansouri@example.com",
+      "volunteerId": "vol-10",
+      "initiativeId": "ini-4",
+      "applicationDate": "2026-12-06",
+      "status": "accepted",
+      "motivation": "Habitué aux opérations environnementales sur Lyon."
+    }
+  ],
+  "communityPosts": [
+    {
+      "id": "post-1",
+      "author": "Association Terre Urbaine",
+      "role": "Organisateur",
+      "city": "Paris",
+      "date": "2026-12-12",
+      "title": "140 kg de légumes récoltés cette saison au Jardin des Lilas",
+      "content": "Grâce à l'engagement de nos 14 bénévoles réguliers, les bacs partagés ont permis de distribuer des paniers frais à 32 familles du quartier.",
+      "likes": 42,
+      "categoryId": "cat-1"
+    },
+    {
+      "id": "post-2",
+      "author": "Camille Laurent",
+      "role": "Bénévole",
+      "city": "Paris",
+      "date": "2026-12-10",
+      "title": "Retour sur ma première journée au Jardin Partagé",
+      "content": "Une équipe ultra accueillante ! Nous avons installé le système de récupération d'eau de pluie et préparé les semis d'hiver.",
+      "likes": 29,
+      "categoryId": "cat-1"
+    },
+    {
+      "id": "post-3",
+      "author": "Code Pour Tous",
+      "role": "Organisateur",
+      "city": "Lyon",
+      "date": "2026-12-08",
+      "title": "Les jeunes de la médiathèque présentent leurs premiers mini-jeux",
+      "content": "Fiers de nos 24 collégiens qui ont codé leurs premiers projets interactifs après seulement 6 séances de mentorat.",
+      "likes": 56,
+      "categoryId": "cat-2"
+    },
+    {
+      "id": "post-4",
+      "author": "Entraide Solidaire",
+      "role": "Organisateur",
+      "city": "Lyon",
+      "date": "2026-12-05",
+      "title": "Merci aux 28 bénévoles mobilisés ce week-end",
+      "content": "Plus de 450 repas chauds et kits d'hygiène ont été préparés et distribués dans une ambiance chaleureuse et solidaire.",
+      "likes": 74,
+      "categoryId": "cat-3"
+    }
+  ]
+}
