@@ -1,5 +1,12 @@
 (function () {
-  const { CITIES, INITIATIVE_STATUSES, PAYMENT_STATUSES } = window.MOUBADARA_CONFIG;
+  const {
+    CITIES,
+    INITIATIVE_STATUSES,
+    PAYMENT_STATUSES,
+    TRAINING_FORMATS,
+    TRAINING_STATUSES,
+    PARTICIPATION_STATUSES
+  } = window.MOUBADARA_CONFIG;
 
   const isValidEmail = (value = '') => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
   const isValidMoroccanPhone = (value = '') => /^(\+212|0)[5-7][\s.-]?\d{2}[\s.-]?\d{2}[\s.-]?\d{2}[\s.-]?\d{2}$/.test(value.trim());
@@ -242,6 +249,92 @@
             { name: 'description', labelKey: 'fieldDescription', type: 'textarea', required: true, minLength: 6 }
           ],
           linkedBy: 'categoryId'
+        },
+        trainings: {
+          titleKey: 'navTrainings',
+          searchFields: ['title', 'description', 'instructor', 'city'],
+          displayName: (item) => item.title,
+          filters: [
+            {
+              key: 'filter1',
+              labelKey: 'filterCategory',
+              getOptions: () => store.getAll('categories').map((c) => ({ value: c.id, label: window.i18n.localizeCategory(c.name) })),
+              predicate: (item, val) => val === 'all' || item.categoryId === val
+            },
+            {
+              key: 'filter2',
+              labelKey: 'filterFormat',
+              getOptions: () => TRAINING_FORMATS.map((f) => ({ value: f, label: window.i18n.formatLabel(f) })),
+              predicate: (item, val) => val === 'all' || item.format === val
+            }
+          ],
+          columns: [
+            { key: 'title', labelKey: 'fieldTitle', sortable: true },
+            { key: 'categoryId', labelKey: 'fieldCategory', sortable: true, format: (v) => categoryName(v) },
+            { key: 'city', labelKey: 'fieldCity', sortable: true, format: (v) => window.i18n.localizeCity(v) },
+            { key: 'date', labelKey: 'fieldDate', sortable: true, sortRaw: true, format: (v) => window.i18n.formatDate(v) },
+            { key: 'format', labelKey: 'fieldFormat', sortable: true, format: (v) => window.i18n.formatLabel(v) },
+            { key: 'status', labelKey: 'fieldStatus', sortable: true, badge: 'training', format: (v) => window.i18n.trainingStatusLabel(v) }
+          ],
+          fields: [
+            { name: 'title', labelKey: 'fieldTitle', type: 'text', required: true, minLength: 3 },
+            { name: 'description', labelKey: 'fieldDescription', type: 'textarea', required: true, minLength: 8 },
+            { name: 'categoryId', labelKey: 'fieldCategory', type: 'select', required: true, options: () => store.getAll('categories').map((c) => ({ value: c.id, label: window.i18n.localizeCategory(c.name) })) },
+            { name: 'city', labelKey: 'fieldCity', type: 'select', required: true, options: () => CITIES.map((c) => ({ value: c, label: window.i18n.localizeCity(c) })) },
+            { name: 'date', labelKey: 'fieldDate', type: 'date', required: true },
+            { name: 'duration', labelKey: 'fieldDuration', type: 'text', required: true, minLength: 2 },
+            { name: 'format', labelKey: 'fieldFormat', type: 'select', required: true, options: () => TRAINING_FORMATS.map((f) => ({ value: f, label: window.i18n.formatLabel(f) })) },
+            { name: 'instructor', labelKey: 'fieldInstructor', type: 'text', required: true, minLength: 3 },
+            { name: 'capacity', labelKey: 'fieldCapacity', type: 'number', required: true, min: 1 },
+            { name: 'status', labelKey: 'fieldStatus', type: 'select', required: true, options: () => TRAINING_STATUSES.map((s) => ({ value: s, label: window.i18n.trainingStatusLabel(s) })) }
+          ]
+        },
+        participations: {
+          titleKey: 'navAdminParticipations',
+          searchFields: ['fullName', 'email', 'city', 'motivation'],
+          displayName: (item) => item.fullName,
+          filters: [
+            {
+              key: 'filter1',
+              labelKey: 'fieldType',
+              getOptions: () => [
+                { value: 'initiative', label: t('typeInitiative') },
+                { value: 'training', label: t('typeTraining') }
+              ],
+              predicate: (item, val) => val === 'all' || item.type === val
+            },
+            {
+              key: 'filter2',
+              labelKey: 'filterStatus',
+              getOptions: () => PARTICIPATION_STATUSES.map((s) => ({ value: s, label: window.i18n.participationStatusLabel(s) })),
+              predicate: (item, val) => val === 'all' || item.status === val
+            }
+          ],
+          columns: [
+            { key: 'fullName', labelKey: 'fieldFullName', sortable: true },
+            { key: 'type', labelKey: 'fieldType', sortable: true, format: (v) => t(v === 'training' ? 'typeTraining' : 'typeInitiative') },
+            {
+              key: 'targetId',
+              labelKey: 'fieldTarget',
+              sortable: false,
+              format: (v, row) => {
+                const target = row && row.type === 'training'
+                  ? store.getById('trainings', v)
+                  : store.getById('initiatives', v);
+                return target ? target.title : initiativeTitle(v);
+              }
+            },
+            { key: 'city', labelKey: 'fieldCity', sortable: true, format: (v) => window.i18n.localizeCity(v) },
+            { key: 'createdAt', labelKey: 'fieldDate', sortable: true, sortRaw: true, format: (v) => window.i18n.formatDate(v) },
+            { key: 'status', labelKey: 'fieldStatus', sortable: true, badge: 'participation', format: (v) => window.i18n.participationStatusLabel(v) }
+          ],
+          fields: [
+            { name: 'fullName', labelKey: 'fieldFullName', type: 'text', required: true, minLength: 3 },
+            { name: 'email', labelKey: 'fieldEmail', type: 'email', required: true },
+            { name: 'phone', labelKey: 'fieldPhone', type: 'phone', required: true },
+            { name: 'city', labelKey: 'fieldCity', type: 'select', required: true, options: () => CITIES.map((c) => ({ value: c, label: window.i18n.localizeCity(c) })) },
+            { name: 'status', labelKey: 'fieldStatus', type: 'select', required: true, options: () => PARTICIPATION_STATUSES.map((s) => ({ value: s, label: window.i18n.participationStatusLabel(s) })) }
+          ]
         }
       };
     }
@@ -513,7 +606,7 @@
           if (col.badge) {
             td.appendChild(window.ui.createStatusBadge(item[col.key], col.badge));
           } else {
-            td.textContent = col.format ? col.format(item[col.key]) : String(item[col.key] ?? '—');
+            td.textContent = col.format ? col.format(item[col.key], item) : String(item[col.key] ?? '—');
           }
           tr.appendChild(td);
         });
@@ -534,6 +627,21 @@
           btn.innerHTML = `<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${iconPath}</svg>`;
           return btn;
         };
+
+        if (entity === 'participations' && item.status === 'pending') {
+          btnGroup.appendChild(makeActionBtn(
+            'accept',
+            t('acceptBtn'),
+            'text-[#1E6B45] hover:bg-[#E6F4EC]',
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>'
+          ));
+          btnGroup.appendChild(makeActionBtn(
+            'refuse',
+            t('refuseBtn'),
+            'text-terracotta hover:bg-terracotta-tint',
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>'
+          ));
+        }
 
         btnGroup.appendChild(makeActionBtn(
           'view',
@@ -563,6 +671,25 @@
         const button = event.target.closest('button[data-action]');
         if (!button) return;
         const { action, id } = button.dataset;
+        if (action === 'accept' || action === 'refuse') {
+          const nextStatus = action === 'accept' ? 'accepted' : 'refused';
+          const updated = window.dataStore.update('participations', id, { status: nextStatus });
+          if (updated) {
+            const target = updated.type === 'training'
+              ? window.dataStore.getById('trainings', updated.targetId)
+              : window.dataStore.getById('initiatives', updated.targetId);
+            const targetTitle = target ? target.title : '';
+            window.dataStore.addNotification({
+              userEmail: updated.userEmail,
+              titleKey: nextStatus === 'accepted' ? 'notifAcceptedTitle' : 'notifRefusedTitle',
+              message: `${targetTitle} — ${window.i18n.participationStatusLabel(nextStatus)}`,
+              type: 'status_change'
+            });
+          }
+          window.ui.showToast(t('statusUpdated'), 'success');
+          this.render(entity, false);
+          return;
+        }
         if (action === 'view') this.openDetailsModal(entity, id);
         if (action === 'edit') this.openFormModal(entity, id);
         if (action === 'delete') this.openDeleteModal(entity, id);

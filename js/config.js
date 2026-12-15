@@ -3,13 +3,22 @@ window.MOUBADARA_CONFIG = {
     DATA: 'moubadara_data_v1',
     SESSION: 'moubadara_session_v1',
     LANG: 'moubadara_lang_v1',
-    WEATHER: 'moubadara_weather_v1'
+    WEATHER: 'moubadara_weather_v1',
+    USERS: 'moubadara_users_v1'
   },
   DEFAULT_LANG: 'fr',
   SUPPORTED_LANGS: ['fr', 'ar', 'en'],
   CITIES: ['Casablanca', 'Rabat', 'Marrakech', 'Fès', 'Tangier', 'Agadir'],
   INITIATIVE_STATUSES: ['active', 'completed', 'planned', 'cancelled'],
   PAYMENT_STATUSES: ['completed', 'pending', 'failed'],
+  PARTICIPATION_STATUSES: ['pending', 'accepted', 'refused'],
+  TRAINING_FORMATS: ['in_person', 'online'],
+  TRAINING_STATUSES: ['open', 'full', 'completed'],
+  DOCUMENT_CATEGORIES: ['cin', 'cv', 'other'],
+  UPLOAD_RULES: {
+    MAX_SIZE_BYTES: 2 * 1024 * 1024,
+    ALLOWED_TYPES: ['application/pdf', 'image/jpeg', 'image/png']
+  },
   USERS: [
     {
       email: 'admin@app.com',
@@ -102,6 +111,134 @@ window.MOUBADARA_CONFIG = {
       { id: 'don-12', donor: 'Imprimerie Saiss', initiativeId: 'ini-11', amount: 1800, date: '2026-05-25', paymentStatus: 'completed' },
       { id: 'don-13', donor: 'Amine Lahbabi', initiativeId: 'ini-13', amount: 2400, date: '2026-12-13', paymentStatus: 'pending' },
       { id: 'don-14', donor: 'Pépinière Moyen Atlas', initiativeId: 'ini-14', amount: 2750, date: '2026-02-18', paymentStatus: 'completed' }
+    ],
+    trainings: [
+      {
+        id: 'trn-1',
+        title: 'Initiation au Développement Web & Outils Numériques',
+        description: 'Formation pratique gratuite sur HTML, CSS, JavaScript et la création de sites web pour les jeunes chercheurs d’emploi.',
+        categoryId: 'cat-3',
+        city: 'Casablanca',
+        date: '2026-12-20',
+        duration: '4 semaines',
+        format: 'in_person',
+        instructor: 'Mehdi Benjelloun',
+        capacity: 30,
+        status: 'open'
+      },
+      {
+        id: 'trn-2',
+        title: 'Gestion de Projet Associatif & Impact Local',
+        description: 'Apprenez à structurer une initiative citoyenne, gérer un budget transparent et mobiliser des bénévoles.',
+        categoryId: 'cat-3',
+        city: 'Rabat',
+        date: '2026-12-22',
+        duration: '2 semaines',
+        format: 'online',
+        instructor: 'Salma Bennani',
+        capacity: 50,
+        status: 'open'
+      },
+      {
+        id: 'trn-3',
+        title: 'Entrepreneuriat Social & Coopératives Durables',
+        description: 'Accompagnement à la création de coopératives locales, modèle économique solidaire et accès au marché.',
+        categoryId: 'cat-4',
+        city: 'Agadir',
+        date: '2026-12-28',
+        duration: '3 semaines',
+        format: 'in_person',
+        instructor: 'Khadija Alaoui',
+        capacity: 25,
+        status: 'open'
+      },
+      {
+        id: 'trn-4',
+        title: 'Premiers Secours & Prévention Sanitaire Communautaire',
+        description: 'Gestes qui sauvent, hygiène préventive et organisation de campagnes de sensibilisation dans les quartiers.',
+        categoryId: 'cat-5',
+        city: 'Marrakech',
+        date: '2027-01-05',
+        duration: '5 jours',
+        format: 'in_person',
+        instructor: 'Dr. Karim Tazi',
+        capacity: 20,
+        status: 'open'
+      },
+      {
+        id: 'trn-5',
+        title: 'Communication Professionnelle & Préparation à l’Emploi',
+        description: 'Rédaction de CV, simulation d’entretien et prise de parole en public en français et en arabe.',
+        categoryId: 'cat-3',
+        city: 'Fès',
+        date: '2027-01-10',
+        duration: '2 semaines',
+        format: 'online',
+        instructor: 'Nadia Chraibi',
+        capacity: 40,
+        status: 'open'
+      }
+    ],
+    participations: [
+      {
+        id: 'ptp-1',
+        type: 'initiative',
+        targetId: 'ini-1',
+        userEmail: 'user@app.com',
+        fullName: 'Youssef Benali',
+        email: 'user@app.com',
+        phone: '+212 661-445566',
+        city: 'Casablanca',
+        motivation: 'Je souhaite contribuer au nettoyage du littoral et sensibiliser les jeunes de mon quartier.',
+        documents: [],
+        status: 'accepted',
+        createdAt: '2026-12-10'
+      },
+      {
+        id: 'ptp-2',
+        type: 'training',
+        targetId: 'trn-1',
+        userEmail: 'user@app.com',
+        fullName: 'Youssef Benali',
+        email: 'user@app.com',
+        phone: '+212 661-445566',
+        city: 'Casablanca',
+        motivation: 'Je veux acquérir des compétences numériques pour trouver un emploi dans le secteur tech.',
+        documents: [],
+        status: 'pending',
+        createdAt: '2026-12-13'
+      }
+    ],
+    notifications: [
+      {
+        id: 'not-1',
+        userEmail: 'user@app.com',
+        titleKey: 'notifAcceptedTitle',
+        message: 'Votre participation à "Nettoyage de la Corniche Ain Diab" a été acceptée.',
+        type: 'status_change',
+        read: false,
+        createdAt: '2026-12-11T10:30:00Z'
+      },
+      {
+        id: 'not-2',
+        userEmail: 'user@app.com',
+        titleKey: 'notifRegisteredTitle',
+        message: 'Votre inscription à "Initiation au Développement Web & Outils Numériques" est en attente de validation.',
+        type: 'registration',
+        read: false,
+        createdAt: '2026-12-13T14:15:00Z'
+      }
+    ],
+    profiles: [
+      {
+        email: 'user@app.com',
+        fullName: 'Youssef Benali',
+        phone: '+212 661-445566',
+        city: 'Casablanca',
+        bio: 'Citoyen engagé pour l’inclusion numérique et l’environnement.',
+        skills: 'Bénévolat, Bureautique, Animation jeunesse',
+        documents: []
+      }
     ]
   }
 };

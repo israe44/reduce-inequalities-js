@@ -29,10 +29,29 @@
       id: 'categories',
       labelKey: 'navCategories',
       icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>'
+    },
+    {
+      id: 'trainings',
+      labelKey: 'navTrainings',
+      icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>'
+    },
+    {
+      id: 'participations',
+      labelKey: 'navAdminParticipations',
+      icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>'
     }
   ];
 
+  const USER_NAV_ITEMS = [
+    { id: 'home', labelKey: 'navHome' },
+    { id: 'user-initiatives', labelKey: 'navInitiatives' },
+    { id: 'user-trainings', labelKey: 'navTrainings' },
+    { id: 'user-participations', labelKey: 'navMyParticipations' },
+    { id: 'user-profile', labelKey: 'navProfile' }
+  ];
+
   let currentPage = 'dashboard';
+  let currentUserPage = 'home';
 
   const renderSidebarNav = () => {
     const nav = document.querySelector('#sidebar-nav');
@@ -99,38 +118,148 @@
     }
   };
 
+  const renderUserNav = () => {
+    const topnav = document.querySelector('#user-topnav');
+    const mobileNav = document.querySelector('#user-mobile-nav');
+    [topnav, mobileNav].forEach((nav, idx) => {
+      if (!nav) return;
+      nav.innerHTML = '';
+      USER_NAV_ITEMS.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.userNav = item.id;
+        const isActive = currentUserPage === item.id;
+        btn.className = idx === 0
+          ? isActive
+            ? 'px-3 py-1.5 text-xs font-semibold rounded-md bg-forest-tint text-forest transition-colors'
+            : 'px-3 py-1.5 text-xs font-medium rounded-md text-ink-muted hover:text-ink hover:bg-stonebg transition-colors'
+          : isActive
+            ? 'w-full text-start px-3 py-2 text-sm font-semibold rounded-md bg-forest-tint text-forest'
+            : 'w-full text-start px-3 py-2 text-sm font-medium rounded-md text-ink-muted hover:text-ink hover:bg-stonebg';
+        btn.textContent = window.i18n.t(item.labelKey);
+        nav.appendChild(btn);
+      });
+    });
+  };
+
+  const updateUserPortalHeader = () => {
+    const session = window.auth.getSession();
+    if (!session) return;
+    const avatar = document.querySelector('#user-portal-avatar');
+    const nameEl = document.querySelector('#user-portal-name');
+    if (avatar) avatar.textContent = session.initials;
+    if (nameEl) nameEl.textContent = session.name;
+  };
+
+  const navigateUserTo = (pageId = 'home') => {
+    const validIds = [...USER_NAV_ITEMS.map((i) => i.id), 'user-notifications'];
+    currentUserPage = validIds.includes(pageId) ? pageId : 'home';
+    window.location.hash = currentUserPage;
+    renderUserNav();
+    const mobileNav = document.querySelector('#user-mobile-nav');
+    if (mobileNav) mobileNav.classList.add('hidden');
+    window.userPortal.render(currentUserPage, navigateUserTo);
+  };
+
   const renderViewState = () => {
     const loginView = document.querySelector('#login-view');
     const appShell = document.querySelector('#app-shell');
-    if (!loginView || !appShell) return;
+    const userShell = document.querySelector('#user-shell');
+    if (!loginView || !appShell || !userShell) return;
 
-    if (!window.auth.isAuthenticated()) {
+    const session = window.auth.getSession();
+    if (!session) {
       window.dashboardManager.destroyCharts();
       appShell.classList.add('hidden');
+      userShell.classList.add('hidden');
       loginView.classList.remove('hidden');
       return;
     }
 
     loginView.classList.add('hidden');
-    appShell.classList.remove('hidden');
-    updateTopbarUser();
-    updateWeatherCard();
 
-    const hashPage = window.location.hash.replace('#', '');
-    navigateTo(hashPage || currentPage, true);
+    if (session.role === 'admin') {
+      userShell.classList.add('hidden');
+      appShell.classList.remove('hidden');
+      updateTopbarUser();
+      updateWeatherCard();
+      const hashPage = window.location.hash.replace('#', '');
+      navigateTo(hashPage || currentPage, true);
+    } else {
+      window.dashboardManager.destroyCharts();
+      appShell.classList.add('hidden');
+      userShell.classList.remove('hidden');
+      updateUserPortalHeader();
+      const hashPage = window.location.hash.replace('#', '');
+      navigateUserTo(hashPage || currentUserPage);
+    }
   };
 
   const bindEvents = () => {
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.i18n.setLanguage(btn.getAttribute('data-lang-btn'));
-        if (window.auth.isAuthenticated()) {
+        const session = window.auth.getSession();
+        if (!session) return;
+        if (session.role === 'admin') {
           updateTopbarUser();
           updateWeatherCard();
           navigateTo(currentPage, false);
+        } else {
+          updateUserPortalHeader();
+          navigateUserTo(currentUserPage);
         }
       });
     });
+
+    const authTabLogin = document.querySelector('#auth-tab-login');
+    const authTabSignup = document.querySelector('#auth-tab-signup');
+    const loginPanel = document.querySelector('#login-panel');
+    const signupPanel = document.querySelector('#signup-panel');
+    if (authTabLogin && authTabSignup && loginPanel && signupPanel) {
+      const switchAuthTab = (mode) => {
+        const isLogin = mode === 'login';
+        loginPanel.classList.toggle('hidden', !isLogin);
+        signupPanel.classList.toggle('hidden', isLogin);
+        authTabLogin.className = isLogin
+          ? 'py-1.5 text-xs font-semibold rounded bg-white text-forest shadow-sm transition-colors'
+          : 'py-1.5 text-xs font-semibold rounded text-ink-muted hover:text-ink transition-colors';
+        authTabSignup.className = !isLogin
+          ? 'py-1.5 text-xs font-semibold rounded bg-white text-forest shadow-sm transition-colors'
+          : 'py-1.5 text-xs font-semibold rounded text-ink-muted hover:text-ink transition-colors';
+      };
+      authTabLogin.addEventListener('click', () => switchAuthTab('login'));
+      authTabSignup.addEventListener('click', () => switchAuthTab('signup'));
+    }
+
+    const signupForm = document.querySelector('#signup-form');
+    if (signupForm) {
+      signupForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = document.querySelector('#signup-name').value.trim();
+        const email = document.querySelector('#signup-email').value.trim();
+        const city = document.querySelector('#signup-city').value;
+        const password = document.querySelector('#signup-password').value;
+        const errEl = document.querySelector('#signup-error');
+
+        if (name.length < 3 || !email || password.length < 4) {
+          errEl.textContent = window.i18n.t('loginRequired');
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const res = window.auth.signup({ name, email, password, city });
+        if (!res.ok) {
+          errEl.textContent = window.i18n.t(res.key);
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        signupForm.reset();
+        window.ui.showToast(window.i18n.t('signupSuccess'), 'success');
+        window.location.hash = 'home';
+        renderViewState();
+      });
+    }
 
     const loginForm = document.querySelector('#login-form');
     if (loginForm) {
@@ -156,7 +285,7 @@
         errEl.classList.add('hidden');
         loginForm.reset();
         window.ui.showToast(window.i18n.t('loginSuccess'), 'success');
-        window.location.hash = 'dashboard';
+        window.location.hash = user.role === 'admin' ? 'dashboard' : 'home';
         renderViewState();
       });
     }
@@ -196,6 +325,29 @@
       });
     }
 
+    const userLogoutBtn = document.querySelector('#user-logout-btn');
+    if (userLogoutBtn) {
+      userLogoutBtn.addEventListener('click', () => {
+        window.auth.logout();
+        window.ui.showToast(window.i18n.t('logoutSuccess'), 'info');
+        renderViewState();
+      });
+    }
+
+    const userMobileMenuBtn = document.querySelector('#user-mobile-menu-btn');
+    const userMobileNav = document.querySelector('#user-mobile-nav');
+    if (userMobileMenuBtn && userMobileNav) {
+      userMobileMenuBtn.addEventListener('click', () => {
+        userMobileNav.classList.toggle('hidden');
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      const userNavBtn = event.target.closest('[data-user-nav]');
+      if (!userNavBtn) return;
+      navigateUserTo(userNavBtn.dataset.userNav);
+    });
+
     const resetDataBtn = document.querySelector('#reset-data-btn');
     if (resetDataBtn) {
       resetDataBtn.addEventListener('click', () => {
@@ -234,9 +386,14 @@
     });
 
     window.addEventListener('hashchange', () => {
-      if (!window.auth.isAuthenticated()) return;
+      const session = window.auth.getSession();
+      if (!session) return;
       const hashPage = window.location.hash.replace('#', '');
-      if (hashPage && hashPage !== currentPage) navigateTo(hashPage, true);
+      if (session.role === 'admin') {
+        if (hashPage && hashPage !== currentPage) navigateTo(hashPage, true);
+      } else {
+        if (hashPage && hashPage !== currentUserPage) navigateUserTo(hashPage);
+      }
     });
   };
 

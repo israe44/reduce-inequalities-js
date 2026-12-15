@@ -14,6 +14,7 @@
           const parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.initiatives) && Array.isArray(parsed.categories)) {
             this.state = parsed;
+            this.ensureCollections();
             return { offlineFallback: false };
           }
         } catch (error) {
@@ -33,8 +34,27 @@
         this.state = JSON.parse(JSON.stringify(FALLBACK_SEED));
         offlineFallback = true;
       }
+      this.ensureCollections();
       this.save();
       return { offlineFallback };
+    }
+
+    ensureCollections() {
+      if (!this.state) return;
+      const defaults = {
+        trainings: FALLBACK_SEED.trainings || [],
+        participations: FALLBACK_SEED.participations || [],
+        notifications: FALLBACK_SEED.notifications || [],
+        profiles: FALLBACK_SEED.profiles || []
+      };
+      let changed = false;
+      Object.keys(defaults).forEach((key) => {
+        if (!Array.isArray(this.state[key])) {
+          this.state[key] = JSON.parse(JSON.stringify(defaults[key]));
+          changed = true;
+        }
+      });
+      if (changed) this.save();
     }
 
     async fetchPublicWeather() {
@@ -128,6 +148,81 @@
       this.state[entity] = this.state[entity].filter((item) => item.id !== id);
       this.save();
       return { ok: true };
+    }
+
+    getProfile(email, fallbackName = '') {
+      this.ensureCollections();
+      const normalized = (email || '').trim().toLowerCase();
+      const existing = this.state.profiles.find((p) => p.email.toLowerCase() === normalized);
+      if (existing) return { ...existing, documents: [...(existing.documents || [])] };
+      return {
+        email: normalized,
+        fullName: fallbackName,
+        phone: '',
+        city: 'Casablanca',
+        bio: '',
+        skills: '',
+        documents: []
+      };
+    }
+
+    saveProfile(email, profileData) {
+      this.ensureCollections();
+      const normalized = (email || '').trim().toLowerCase();
+      const idx = this.state.profiles.findIndex((p) => p.email.toLowerCase() === normalized);
+      const updated = {
+        ...this.getProfile(normalized),
+        ...profileData,
+        email: normalized
+      };
+      if (idx >= 0) {
+        this.state.profiles[idx] = updated;
+      } else {
+        this.state.profiles.push(updated);
+      }
+      this.save();
+      return updated;
+    }
+
+    getUserNotifications(email) {
+      this.ensureCollections();
+      const normalized = (email || '').trim().toLowerCase();
+      return this.state.notifications
+        .filter((n) => n.userEmail.toLowerCase() === normalized)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    addNotification({ userEmail, titleKey = 'notifInfoTitle', message, type = 'info' }) {
+      this.ensureCollections();
+      const entry = {
+        id: `not-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        userEmail: (userEmail || '').trim().toLowerCase(),
+        titleKey,
+        message,
+        type,
+        read: false,
+        createdAt: new Date().toISOString()
+      };
+      this.state.notifications.unshift(entry);
+      this.save();
+      return entry;
+    }
+
+    markNotificationRead(id) {
+      this.ensureCollections();
+      this.state.notifications = this.state.notifications.map((n) =>
+        n.id === id ? { ...n, read: true } : n
+      );
+      this.save();
+    }
+
+    markAllNotificationsRead(email) {
+      this.ensureCollections();
+      const normalized = (email || '').trim().toLowerCase();
+      this.state.notifications = this.state.notifications.map((n) =>
+        n.userEmail.toLowerCase() === normalized ? { ...n, read: true } : n
+      );
+      this.save();
     }
   }
 

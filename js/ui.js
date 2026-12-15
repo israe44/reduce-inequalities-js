@@ -90,16 +90,26 @@
     const badge = document.createElement('span');
     const styles = {
       active: 'bg-[#E6F4EC] text-[#1E6B45]',
+      accepted: 'bg-[#E6F4EC] text-[#1E6B45]',
+      open: 'bg-[#E6F4EC] text-[#1E6B45]',
       completed: kind === 'donation' ? 'bg-[#E6F4EC] text-[#1E6B45]' : 'bg-[#E8F1F6] text-[#1D4E6B]',
       planned: 'bg-[#FEF6DF] text-[#9A6700]',
       pending: 'bg-[#FEF6DF] text-[#9A6700]',
+      full: 'bg-[#FEF6DF] text-[#9A6700]',
       cancelled: 'bg-[#FBEAE9] text-[#9E2A2B]',
-      failed: 'bg-[#FBEAE9] text-[#9E2A2B]'
+      failed: 'bg-[#FBEAE9] text-[#9E2A2B]',
+      refused: 'bg-[#FBEAE9] text-[#9E2A2B]'
     };
     badge.className = `inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold ${styles[status] || 'bg-stonebg text-ink-muted'}`;
-    badge.textContent = kind === 'donation'
-      ? window.i18n.paymentStatusLabel(status)
-      : window.i18n.statusLabel(status);
+    if (kind === 'donation') {
+      badge.textContent = window.i18n.paymentStatusLabel(status);
+    } else if (kind === 'participation') {
+      badge.textContent = window.i18n.participationStatusLabel(status);
+    } else if (kind === 'training') {
+      badge.textContent = window.i18n.trainingStatusLabel(status);
+    } else {
+      badge.textContent = window.i18n.statusLabel(status);
+    }
     return badge;
   };
 
